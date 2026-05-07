@@ -1,7 +1,7 @@
 import ContactCard from "../components/ContactCard";
-import { useGetContactsByUserIdQuery } from '../../api/contactsApi';
+import { useGetContactsQuery } from '../../api/contactsApi';
 function ContactsList() {
-  const { data: contacts = [], isLoading, isError } = useGetContactsByUserIdQuery(3); // Replace 1 with the actual user ID
+  const { data: contacts = [], isLoading, isError } = useGetContactsQuery(); // Replace 1 with the actual user ID
 
   return (
     <div className="rounded-2xl border border-[#D8E0EA] bg-white p-4 shadow-sm">

@@ -18,7 +18,7 @@ export type Contact = {
 };
 
 export type CreateContactRequest = {
-  contactUserId: number;
+  contactUserNumber: string;
   alias: string;
 };
 

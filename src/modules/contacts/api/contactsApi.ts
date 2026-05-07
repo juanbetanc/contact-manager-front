@@ -18,14 +18,6 @@ export const contactsApi = baseApi.injectEndpoints({
       providesTags: ["Contacts"],
     }),
 
-    getContactsByUserId: builder.query<Contact[], number>({
-      query: (userId) => ({
-        url: `/contacts/user/${userId}`,
-        method: "GET",
-      }),
-      providesTags: ["Contacts"],
-    }),
-
     createContact: builder.mutation<Contact, CreateContactRequest>({
       query: (body) => ({
         url: "/contacts",
@@ -67,7 +59,6 @@ export const contactsApi = baseApi.injectEndpoints({
 
 export const {
   useGetContactsQuery,
-  useGetContactsByUserIdQuery,
   useCreateContactMutation,
   useUpdateContactMutation,
   useDeleteContactMutation,

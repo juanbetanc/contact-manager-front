@@ -12,7 +12,7 @@ type AuthState = {
 };
 
 const initialState: AuthState = {
-  accessToken: null,
+  accessToken: localStorage.getItem('token'), // ✅ leer al iniciar
   user: null,
 };
 
@@ -20,19 +20,15 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    setCredentials: (
-      state,
-      action: PayloadAction<{
-        accessToken: string;
-        user: AuthState["user"];
-      }>
-    ) => {
+    setCredentials: (state, action: PayloadAction<{ accessToken: string; user: AuthState["user"] }>) => {
       state.accessToken = action.payload.accessToken;
       state.user = action.payload.user;
+      localStorage.setItem('token', action.payload.accessToken); // ✅ guardar
     },
     logout: (state) => {
       state.accessToken = null;
       state.user = null;
+      localStorage.removeItem('token'); // ✅ limpiar
     },
   },
 });

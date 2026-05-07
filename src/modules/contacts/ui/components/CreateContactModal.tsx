@@ -7,11 +7,13 @@ import { Button } from "@/shared/components/ui/button";
 import { Plus } from "lucide-react";
 import { Label } from "@/shared/components/ui/label";
 import { Input } from "@/shared/components/ui/input";
+import { useCreateContactMutation } from "../../api/contactsApi";
+import { toast } from "sonner";
 
 
 function CreateContactModal() {
     const [open, setOpen] = useState(false);
-
+    const [createContact, { isLoading }] = useCreateContactMutation();
     const {
         register,
         handleSubmit,
@@ -24,13 +26,15 @@ function CreateContactModal() {
 
     // Handle form submission
     const onSubmit = async (data: CreateContactFormData) => {
+        const token = localStorage.getItem('token');
         try {
-            console.log("Form data:", data);
-            // await createContact(data).unwrap();
+            await createContact(data).unwrap();
+            toast.success("Contacto creado exitosamente");
             reset();
             setOpen(false);
         } catch (error) {
             console.error("Error creating contact:", error);
+            toast.error("Error creating contact");
         }
     }
 
@@ -69,32 +73,17 @@ function CreateContactModal() {
                         )}
                     </div>
 
-                    {/* Email */}
-                    <div className="space-y-1">
-                        <Label htmlFor="email">Correo electrónico</Label>
-                        <Input
-                            id="email"
-                            type="email"
-                            placeholder="correo@ejemplo.com"
-                            {...register("email")}
-                            className={errors.email ? "border-red-500" : ""}
-                        />
-                        {errors.email && (
-                            <p className="text-xs text-red-500">{errors.email.message}</p>
-                        )}
-                    </div>
-
                     {/* Número */}
                     <div className="space-y-1">
-                        <Label htmlFor="number">Número de teléfono</Label>
+                        <Label htmlFor="contactUserNumber">Número de teléfono</Label>
                         <Input
-                            id="number"
+                            id="contactUserNumber"
                             placeholder="Ej: 3001234567"
-                            {...register("number")}
-                            className={errors.number ? "border-red-500" : ""}
+                            {...register("contactUserNumber")}
+                            className={errors.contactUserNumber ? "border-red-500" : ""}
                         />
-                        {errors.number && (
-                            <p className="text-xs text-red-500">{errors.number.message}</p>
+                        {errors.contactUserNumber && (
+                            <p className="text-xs text-red-500">{errors.contactUserNumber.message}</p>
                         )}
                     </div>
 
@@ -112,7 +101,7 @@ function CreateContactModal() {
                             disabled={isSubmitting}
                             className="bg-[#1E3A5F] hover:bg-[#274B78]"
                         >
-                            {isSubmitting ? "Guardando..." : "Guardar"}
+                            {isLoading ? "Guardando..." : "Guardar"}
                         </Button>
                     </div>
                 </form>

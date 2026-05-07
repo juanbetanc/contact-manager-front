@@ -22,9 +22,7 @@ function EditContactModal({ contact }: { contact: Contact }) {
     } = useForm<UpdateContactFormData>({
         resolver: zodResolver(updateContactSchema) as Resolver<UpdateContactFormData>,
         defaultValues: {
-            alias: contact.alias,
-            email: contact.contactUser.email || "",
-            number: contact.contactUser.number,
+            alias: contact.alias
         }
     });
 
@@ -67,35 +65,6 @@ function EditContactModal({ contact }: { contact: Contact }) {
                         />
                         {errors.alias && (
                             <p className="text-xs text-red-500">{errors.alias.message}</p>
-                        )}
-                    </div>
-
-                    {/* Email */}
-                    <div className="space-y-1">
-                        <Label htmlFor="email">Correo electrónico</Label>
-                        <Input
-                            id="email"
-                            type="email"
-                            placeholder="correo@ejemplo.com"
-                            {...register("email")}
-                            className={errors.email ? "border-red-500" : ""}
-                        />
-                        {errors.email && (
-                            <p className="text-xs text-red-500">{errors.email.message}</p>
-                        )}
-                    </div>
-
-                    {/* Número */}
-                    <div className="space-y-1">
-                        <Label htmlFor="number">Número de teléfono</Label>
-                        <Input
-                            id="number"
-                            placeholder="Ej: 3001234567"
-                            {...register("number")}
-                            className={errors.number ? "border-red-500" : ""}
-                        />
-                        {errors.number && (
-                            <p className="text-xs text-red-500">{errors.number.message}</p>
                         )}
                     </div>
 
