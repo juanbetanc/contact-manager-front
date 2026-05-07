@@ -15,25 +15,21 @@ import {
   FormLabel,
   FormMessage,
 } from "@/shared/components/ui/form";
-
-const loginSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .min(1, "El correo es obligatorio")
-    .email("Ingresa un correo válido"),
-
-  password: z
-    .string()
-    .min(1, "La contraseña es obligatoria")
-    .min(6, "La contraseña debe tener mínimo 6 caracteres"),
-});
+import { loginSchema } from "../../model/auth.schemas";
+import { useLoginMutation } from "../../api/authApi";
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { setCredentials } from "../../model/auth.slice";
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [login, { isLoading }] = useLoginMutation();
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -45,23 +41,14 @@ export function LoginForm() {
 
   const onSubmit = async (values: LoginFormValues) => {
     try {
-      setIsSubmitting(true);
-
-      /*
-        Aquí más adelante conectamos RTK Query:
-
-        const response = await login(values).unwrap()
-        dispatch(setCredentials(response))
-        navigate("/contacts")
-      */
-
-      console.log("Login values:", values);
-
-      toast.success("Formulario validado correctamente");
+      const response = await login(values).unwrap();
+      dispatch(setCredentials({
+        accessToken: response.token,
+        user: null, // el backend no retorna user info en el login, solo el token
+      }));
+      navigate("/contacts");
     } catch {
-      toast.error("No se pudo iniciar sesión");
-    } finally {
-      setIsSubmitting(false);
+      toast.error("Credenciales incorrectas");
     }
   };
 
